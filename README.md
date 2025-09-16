@@ -64,10 +64,7 @@ python predict.py samples/sample_input.xlsx artifacts/predicciones_from_cli.xlsx
 - **Reentrenar** mensualmente o cuando se detecte drift significativo; versionar datasets y modelos.
 - **Mejoras**: incluir variables de interaccion, evaluar tecnicas de balanceo (SMOTE, focal loss) y calibracion (`CalibratedClassifierCV`).
 
-## Como comunicar los resultados
-- Destacar que el modelo identifica ~52 % de las ventas con 43 % de precision; ajustar el umbral segun la estrategia para balancear recall/precisión.
-- Incluir la matriz de confusion (`artifacts/confusion_matrix.png`) y explicar aciertos/errores.
-- Mencionar variables clave desde `feature_importance.csv` (ej. `fecha_nacimiento.1_month`, `cod_ciudad`, `fecha_apertura_quarter`).
+
 
 ---
 Ultima actualizacion: 2025-09-16
