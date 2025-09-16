@@ -1,0 +1,8 @@
+              precision    recall  f1-score   support
+
+   Venta (0)       0.94      0.92      0.93     64016
+No Venta (1)       0.44      0.51      0.47      7819
+
+    accuracy                           0.88     71835
+   macro avg       0.69      0.72      0.70     71835
+weighted avg       0.89      0.88      0.88     71835

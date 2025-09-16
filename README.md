@@ -1,15 +1,15 @@
-﻿# Predicción de Venta a Clientes (Churn) — README
+﻿# Prediccion de Venta a Clientes (Churn) - README
 
 ## Resumen del proyecto
-Este repositorio contiene la solución a la prueba técnica de Machine Learning propuesta. El objetivo es estimar la probabilidad de que un registro corresponda a **Venta** (clase positiva) a partir de información demográfica y transaccional de un call center. Se desarrolló un pipeline reproducible en Python que cubre:
+Este repositorio contiene la solucion a la prueba tecnica de Machine Learning. El objetivo es estimar la probabilidad de que un registro corresponda a **Venta** (clase positiva) a partir de informacion demografica y transaccional de un call center. Se desarrollo un pipeline reproducible en Python que cubre:
 
-- Exploración de datos (EDA) con exportes a `artifacts/` para documentar tipologías, valores únicos, distribución de clases y nulos.
-- Ingeniería de variables: derivación de antigüedades desde fechas, indicadores binarios, log-transform a recuentos e indicadores de completitud por fila.
-- Entrenamiento y validación cruzada estratificada (5 folds) de dos modelos supervisados (Regresión Logística y XGBoost), con optimización automática del umbral según F1-score.
-- Búsqueda aleatoria de hiperparámetros para XGBoost (`RandomizedSearchCV`, 25 iteraciones) y cálculo de importancias por permutación para interpretabilidad.
-- Generación de matriz de confusión, reporte de clasificación y archivos de predicciones para su entrega.
+- Exploracion de datos (EDA) con exportes a `artifacts/` para documentar tipologias, valores unicos, distribucion de clases y nulos.
+- Ingenieria de variables: derivacion de antiguedades desde fechas, indicadores binarios, log-transform a recuentos e indicadores de completitud por fila.
+- Entrenamiento y validacion cruzada estratificada (5 folds) de Regresion Logistica y XGBoost, con optimizacion automatica del umbral segun F1-score.
+- Busqueda aleatoria de hiperparametros para XGBoost (`RandomizedSearchCV`, 25 iteraciones) y calculo de importancias por permutacion para interpretabilidad.
+- Generacion de matriz de confusion, reporte de clasificacion y archivos de predicciones para su entrega.
 
-El mejor desempeño se obtuvo con **XGBoost**, alcanzando (validación cruzada out-of-fold):
+Metricas out-of-fold (mejor modelo XGBoost):
 
 | Modelo | Accuracy | Precision | Recall | F1 | ROC-AUC | Umbral |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -18,63 +18,56 @@ El mejor desempeño se obtuvo con **XGBoost**, alcanzando (validación cruzada o
 
 ## Requisitos y entorno
 - Python 3.11 (probado)
-- Dependencias clave: `pandas`, `numpy`, `scikit-learn>=1.6.1`, `xgboost>=2.0`, `matplotlib`, `openpyxl`
+- Dependencias clave: `pandas`, `numpy`, `scikit-learn==1.6.1`, `xgboost>=2.0`, `matplotlib`, `openpyxl`
 
 Para replicar el entorno:
 ```bash
 python -m venv .venv
-. .venv/Scripts/Activate.ps1   # PowerShell en Windows
-ypip install -r requirements.txt  # (crear según necesidades)
+. .venv/Scripts/Activate.ps1  # PowerShell en Windows
+pip install -r requirements.txt
 ```
-> Nota: genera un `requirements.txt` con `pip freeze` si quieres dejar el entorno cerrado.
 
 ## Estructura relevante
 ```
-artifacts/        ← resúmenes EDA, métricas, reportes, matriz, importancias, predicciones de ejemplo
-models/           ← pipelines serializados (`modelo_churn.pkl`, `threshold.json`)
-data/             ← dataset entregado (`Base Prueba Técnica ML.xlsx`)
-prueba_tecnica_atento_ml.ipynb ← notebook principal con el flujo completo (Pasos 1–7)
+artifacts/        <- resumenes EDA, metricas, reportes, matriz, importancias, predicciones de ejemplo
+models/           <- pipelines serializados (`modelo_churn.pkl`, `threshold.json`)
+data/             <- dataset entregado (`Base Prueba Tecnica ML.xlsx`)
+prueba_tecnica_atento_ml.ipynb <- notebook principal con el flujo completo (Pasos 1-7)
 ```
 
 ## Flujo de trabajo
-1. **EDA (Paso 1)**: ejecutar celdas del notebook para generar `eda_summary.csv`, `eda_value_counts.txt` y gráficos al gusto.
-2. **Ingeniería de variables (Paso 2)**: la función `engineer_features` estandariza tipos y produce la matriz lista para modelar.
-3. **Validación cruzada (Paso 3)**: `cross_validate_pipeline` calcula métricas y umbral óptimo para cada modelo.
-4. **Entrenamiento final (Paso 4)**: `train_and_evaluate` reentrena con todo el dataset, guarda `modelo_churn.pkl` y `threshold.json`, además de `metrics.json`.
-5. **Interpretabilidad (Paso 5)**: `compute_feature_importance` genera `feature_importance.csv` mediante importancias por permutación.
-6. **Scoring de ejemplo (Paso 6)**: `predict_file` produce `predicciones_demo.xlsx` con columnas `score_venta` y `pred_venta`.
-7. **Matriz de confusión y reporte (Paso 7)**: muestra y guarda `confusion_matrix.png/csv` y `classification_report.txt`.
+1. **EDA (Paso 1)**: ejecutar celdas del notebook para generar `eda_summary.csv`, `eda_value_counts.txt` y graficos.
+2. **Ingenieria de variables (Paso 2)**: la funcion `engineer_features` estandariza tipos y produce la matriz lista para modelar.
+3. **Validacion cruzada (Paso 3)**: `cross_validate_pipeline` calcula metricas y umbral optimo para cada modelo.
+4. **Entrenamiento final (Paso 4)**: `train_and_evaluate` reentrena con todo el dataset, guarda `modelo_churn.pkl`, `threshold.json` y `metrics.json`.
+5. **Interpretabilidad (Paso 5)**: `compute_feature_importance` genera `feature_importance.csv` mediante importancias por permutacion.
+6. **Scoring de ejemplo (Paso 6)**: `predict_file` produce `predicciones_demo.xlsx` con `score_venta` y `pred_venta`.
+7. **Matriz de confusion y reporte (Paso 7)**: guarda `confusion_matrix.png/csv` y `classification_report.txt`.
 
-Todos los artefactos intermedios quedan en `artifacts/` para ser usados en la documentación y el informe ejecutivo.
-
-## Script de inferencia pendiente
-Aunque el notebook incluye la función `predict_file`, falta empaquetarla en un script CLI (`predict.py`) solicitado en la prueba. Sugerencia mínima:
-```python
-import argparse
-from pathlib import Path
-from pipeline import predict_file  # reutilizar la función actual
-
-parser = argparse.ArgumentParser()
-parser.add_argument('--input', required=True)
-parser.add_argument('--output', required=True)
-args = parser.parse_args()
-predict_file(args.input, args.output)
+## Uso del script de inferencia
+Para puntuar un archivo nuevo (por ejemplo `samples/sample_input.xlsx`) y guardar las predicciones:
+```bash
+python predict.py samples/sample_input.xlsx artifacts/predicciones_from_cli.xlsx
 ```
+- Acepta archivos `.xlsx` y `.csv`. Si el Excel tiene varias hojas, anade `--sheet Nombre` o `--sheet 0`.
+- Reutiliza el pipeline y el umbral entrenados (`models/modelo_churn.pkl`, `models/threshold.json`).
+- El archivo de salida replica las columnas originales mas `score_venta` (probabilidad) y `pred_venta` (0/1).
 
 ## Decisiones clave
-- **Clase positiva**: `Venta`, porque en la prueba se pide identificar quién concretó la venta (el dataset está desbalanceado con ~11% de ventas).
-- **Umbral adaptativo**: se calcula con F1 para balancear precisión/recall ante la clase minoritaria.
-- **Imputación y normalización**: mediana para numéricas y valor más frecuente + OneHot para categóricas, evitando errores por categorías nuevas.
-- **Hiperparámetros XGB**: búsqueda aleatoria (25 iteraciones) con `scale_pos_weight` por desbalance y parámetros como `max_depth`, `min_child_weight`, `gamma`, etc.
+- **Clase positiva**: `Venta` (aprox. 11 % del dataset); la clase negativa es `No Venta`.
+- **Umbral adaptativo**: se calcula con F1 para balancear precision y recall en la clase minoritaria.
+- **Preprocesamiento**: mediana para numericas y modo + OneHot con imputacion "MISSING" para categoricas; tolera categorias nuevas.
+- **Hiperparametros XGB**: busqueda aleatoria con `scale_pos_weight` y parametros como `max_depth`, `min_child_weight`, `gamma`, etc.
 
-## Monitoreo y próximos pasos
-- **Monitorización**: registrar semanalmente distribución de entrada (drift), recall y tasa de falsos positivos. Alerta si el recall cae >10% o si la tasa de ventas baja respecto al histórico.
-- **Retraining**: plan mensual o cuando se detecte drift significativo. Guardar los datasets usados para entrenar cada versión y mantener versionado del modelo.
-- **Mejoras**: incluir variables de interacción (e.g., ratio productos/antigüedad), evaluar técnicas de balanceo (SMOTE, focal loss) y considerar calibración de probabilidades (`CalibratedClassifierCV`).
+## Monitoreo y proximos pasos
+- **Monitorizar** distribucion de las variables de entrada, recall y tasa de falsos positivos; alertar si el recall cae >10 %.
+- **Reentrenar** mensualmente o cuando se detecte drift significativo; versionar datasets y modelos.
+- **Mejoras**: incluir variables de interaccion, evaluar tecnicas de balanceo (SMOTE, focal loss) y calibracion (`CalibratedClassifierCV`).
 
-## Cómo citar resultados en el informe
-- Para el público no técnico: destacar que el modelo identifica ~52% de las ventas con 43% de precisión, reduciendo ruido versus campañas masivas.
-- Incluir la matriz de confusión (`artifacts/confusion_matrix.png`) para visualizar aciertos/errores.
-- Resaltar variables más influyentes desde `feature_importance.csv` (ej. `estado_civil__DIVORCIADO`, `segmento__plus`, `cod_departamento`).
+## Como comunicar los resultados
+- Destacar que el modelo identifica ~52 % de las ventas con 43 % de precision; ajustar el umbral segun la estrategia para balancear recall/precisión.
+- Incluir la matriz de confusion (`artifacts/confusion_matrix.png`) y explicar aciertos/errores.
+- Mencionar variables clave desde `feature_importance.csv` (ej. `fecha_nacimiento.1_month`, `cod_ciudad`, `fecha_apertura_quarter`).
 
----> Última actualización: 2025-09-16
+---
+Ultima actualizacion: 2025-09-16
