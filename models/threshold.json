@@ -1,0 +1,6 @@
+{
+  "model": "xgb",
+  "threshold": 0.5859643220901489,
+  "metric": "f1",
+  "cv_splits": 5
+}

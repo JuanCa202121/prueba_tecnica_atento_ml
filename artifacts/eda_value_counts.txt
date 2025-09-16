@@ -1,0 +1,56 @@
+
+== sexo (top-10) ==
+      count    pct
+sexo              
+m     39047  0.544
+f     32788  0.456
+
+== segmento (top-10) ==
+                           count    pct
+segmento                               
+personal                   49332  0.687
+negocios e independientes  13913  0.194
+plus                        8590  0.120
+
+== estado_civil (top-10) ==
+              count    pct
+estado_civil              
+SOLTERO       38918  0.542
+UNION LIBRE   16056  0.224
+CASADO         9987  0.139
+NO INFORMA     4955  0.069
+DIVORCIADO     1198  0.017
+VIUDO           423  0.006
+OTRO            298  0.004
+
+== Ocupacion (top-10) ==
+                           count    pct
+Ocupacion                              
+EMPLEADO                   48111  0.670
+INDEPENDIENTE              12204  0.170
+ESTUDIANTE                  2839  0.040
+AMA DE CASA                 1721  0.024
+PROFESIONAL INDEPENDIENTE   1603  0.022
+COMERCIANTE                 1370  0.019
+OTRA                        1101  0.015
+JUBILADO                     828  0.012
+DESEMPLEADO CON INGRESOS     437  0.006
+SOCIO EMPLEADO - SOCIO       422  0.006
+
+== producto (top-10) ==
+                        count    pct
+producto                            
+cuenta_stock            45551  0.634
+cuenta_reciente         20954  0.292
+tdc                      4915  0.068
+tdc_cr                    412  0.006
+cuenta_corriente_stock      3  0.000
+
+== rangos_cta (top-10) ==
+                 count    pct
+rangos_cta                   
+mas de 36 meses  38078  0.530
+12-36 meses      12100  0.168
+0-3 meses        10070  0.140
+6-12 meses        6271  0.087
+3-6 meses         5316  0.074
